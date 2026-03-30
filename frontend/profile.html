@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профиль - Трамплин</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="profile.css?v=20260327-1">
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">Т</div>
+        <span class="logo-text">Трамплин</span>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="job.html?type=vacancy" id="navVacancies">Вакансии</a></li>
+        <li><a href="oplatform.html">О платформе</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <button class="btn btn-primary" onclick="window.location.href='index.html'">
+          <i data-lucide="arrow-left"></i>
+          На главную
+        </button>
+        
+        <div class="user-avatar">
+          А
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="profile-layout">
+        <div class="profile-sidebar">
+          <div class="profile-avatar-section">
+            <div class="profile-avatar" onclick="document.getElementById('avatarInput').click()">
+              <span id="avatarInitials">А</span>
+              <div class="avatar-overlay">
+                <i data-lucide="pencil"></i>
+              </div>
+            </div>
+            <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+            <h2 class="profile-name" id="profileName">Александр Петров</h2>
+            <div class="profile-role">Fullstack Developer</div>
+            
+            <div class="profile-stats">
+              <div class="stat-item">
+                <div class="stat-value">24</div>
+                <div class="stat-label">Отклики</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">8</div>
+                <div class="stat-label">Контакты</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">12</div>
+                <div class="stat-label">Избранное</div>
+              </div>
+            </div>
+          </div>
+
+          <ul class="profile-menu">
+            <li class="profile-menu-item active" onclick="switchProfileTab('profile')">
+              <i data-lucide="user"></i>
+              Личные данные
+            </li>
+            <li class="profile-menu-item" onclick="switchProfileTab('resume')">
+              <i data-lucide="file-text"></i>
+              Резюме
+            </li>
+            <li class="profile-menu-item" onclick="switchProfileTab('favorites')">
+              <i data-lucide="heart"></i>
+              Избранное
+            </li>
+            <li class="profile-menu-item" onclick="switchProfileTab('responses')">
+              <i data-lucide="clock"></i>
+              История откликов
+            </li>
+            <li class="profile-menu-item" onclick="switchProfileTab('contacts')">
+              <i data-lucide="users"></i>
+              Контакты
+            </li>
+            <li class="profile-menu-item" onclick="switchProfileTab('settings')">
+              <i data-lucide="settings"></i>
+              Настройки
+            </li>
+          </ul>
+        </div>
+
+        <div class="profile-content">
+          <div id="profileTab" class="tab-pane active">
+            <div class="content-header">
+              <h2>Личные данные</h2>
+              <button class="edit-btn" onclick="enableEditMode('profile')">
+                <i data-lucide="pencil"></i>
+                Редактировать
+              </button>
+            </div>
+
+            <div class="form-section">
+              <h3><i data-lucide="user"></i> Основная информация</h3>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Имя</label>
+                  <input type="text" class="form-input" id="firstName" value="Александр" disabled>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Фамилия</label>
+                  <input type="text" class="form-input" id="lastName" value="Петров" disabled>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Отчество</label>
+                  <input type="text" class="form-input" id="middleName" value="Иванович" disabled>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Никнейм</label>
+                  <input type="text" class="form-input" id="nickname" value="alex.dev" disabled>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3><i data-lucide="building"></i> Образование</h3>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Вуз</label>
+                  <input type="text" class="form-input" id="university" value="МГУ им. Ломоносова" disabled>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Факультет</label>
+                  <input type="text" class="form-input" id="faculty" value="ВМК" disabled>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Курс/Год выпуска</label>
+                  <input type="text" class="form-input" id="graduationYear" value="4 курс (2025)" disabled>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Город</label>
+                  <input type="text" class="form-input" id="city" value="Москва" disabled>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Формат работы</label>
+                  <select class="form-input" id="locationType" disabled>
+                    <option value="remote">Удаленно</option>
+                    <option value="office">Офис</option>
+                    <option value="hybrid">Гибрид</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Уровень</label>
+                  <select class="form-input" id="experience" disabled>
+                    <option value="noexp">Без опыта</option>
+                    <option value="junior">Junior</option>
+                    <option value="middle">Middle</option>
+                    <option value="senior">Senior</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3><i data-lucide="mail"></i> Контакты</h3>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-input" id="email" value="alex@example.com" disabled>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Телефон</label>
+                  <input type="tel" class="form-input" id="phone" value="+7 (999) 123-45-67" disabled>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Telegram</label>
+                  <input type="text" class="form-input" id="telegram" value="@alex_dev" disabled>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">GitHub</label>
+                  <input type="text" class="form-input" id="github" value="github.com/alexdev" disabled>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="resumeTab" class="tab-pane">
+            <div class="content-header">
+              <h2>Резюме / Портфолио</h2>
+              <button class="edit-btn" onclick="enableEditMode('resume')">
+                <i data-lucide="pencil"></i>
+                Редактировать
+              </button>
+            </div>
+
+            <div class="form-section">
+              <h3><i data-lucide="briefcase"></i> Желаемая роль</h3>
+              <input type="text" class="form-input" id="headline" value="Fullstack Developer" disabled>
+            </div>
+
+            <div class="form-section">
+              <h3><i data-lucide="file-text"></i> О себе</h3>
+              <textarea class="form-textarea" id="about" disabled>Fullstack разработчик с опытом работы 2 года. Специализируюсь на React и Node.js. Участвовал в разработке 5 коммерческих проектов. Активно изучаю машинное обучение.</textarea>
+            </div>
+
+            <div class="form-section">
+              <h3><i data-lucide="code"></i> Навыки</h3>
+              <div class="tags-container" id="skills">
+                <span class="tag">JavaScript</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">React</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">Python</span>
+                <span class="tag">Docker</span>
+                <span class="tag add-tag" onclick="addSkill()">
+                  <i data-lucide="plus"></i>
+                  Добавить навык
+                </span>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3><i data-lucide="briefcase"></i> Опыт проектов</h3>
+              <div id="projectsContainer">
+                <div class="form-group project-item" data-index="1">
+                  <label class="form-label">Проект 1</label>
+                  <input type="text" class="form-input project-input" id="project1" disabled>
+                </div>
+              </div>
+              <button class="btn btn-secondary" style="margin-top: 8px;" onclick="addProject()">
+                <i data-lucide="plus"></i>
+                Добавить проект
+              </button>
+            </div>
+
+            <div class="form-section">
+              <h3><i data-lucide="github"></i> Ссылки на репозитории</h3>
+              <div class="tags-container" id="repos">
+                <span class="tag">github.com/alexdev/project1</span>
+                <span class="tag">github.com/alexdev/project2</span>
+                <span class="tag add-tag" onclick="addRepo()">
+                  <i data-lucide="plus"></i>
+                  Добавить ссылку
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div id="favoritesTab" class="tab-pane">
+            <div class="content-header">
+              <h2>Избранное</h2>
+              <div class="profile-tabs">
+                <button class="profile-tab active" onclick="switchFavoritesTab('vacancies')">Вакансии</button>
+                <button class="profile-tab" onclick="switchFavoritesTab('events')">Мероприятия</button>
+              </div>
+            </div>
+
+            <div id="favoritesVacancies" class="tab-pane active">
+              <div class="cards-grid">
+                <div class="opportunity-card type-vacancy">
+                  <div class="card-header">
+                    <div class="card-company">
+                      <div class="company-logo">Я</div>
+                      <div class="company-info">
+                        <h4>Яндекс</h4>
+                        <span>Москва</span>
+                      </div>
+                    </div>
+                    <span class="card-type type-vacancy">Вакансия</span>
+                  </div>
+                  <h3 class="card-title">Frontend Developer (React)</h3>
+                  <div class="card-meta">
+                    <div class="meta-item salary">200 000 — 350 000 ₽</div>
+                    <div class="meta-item">Москва</div>
+                  </div>
+                  <div class="card-footer">
+                    <span class="card-date">Добавлено 2 дня назад</span>
+                    <button class="card-action">
+                      <i data-lucide="heart" style="color: var(--accent-primary);"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="opportunity-card type-vacancy">
+                  <div class="card-header">
+                    <div class="card-company">
+                      <div class="company-logo">В</div>
+                      <div class="company-info">
+                        <h4>VK</h4>
+                        <span>Санкт-Петербург</span>
+                      </div>
+                    </div>
+                    <span class="card-type type-vacancy">Вакансия</span>
+                  </div>
+                  <h3 class="card-title">Backend Developer (Go)</h3>
+                  <div class="card-meta">
+                    <div class="meta-item salary">250 000 — 400 000 ₽</div>
+                    <div class="meta-item">Санкт-Петербург</div>
+                  </div>
+                  <div class="card-footer">
+                    <span class="card-date">Добавлено 5 дней назад</span>
+                    <button class="card-action">
+                      <i data-lucide="heart" style="color: var(--accent-primary);"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="favoritesEvents" class="tab-pane">
+              <div class="cards-grid">
+                <div class="opportunity-card type-event">
+                  <div class="card-header">
+                    <div class="card-company">
+                      <div class="company-logo">Х</div>
+                      <div class="company-info">
+                        <h4>FinTech Hackathon</h4>
+                        <span>Москва</span>
+                      </div>
+                    </div>
+                    <span class="card-type type-event">Мероприятие</span>
+                  </div>
+                  <h3 class="card-title">FinTech Hackathon 2024</h3>
+                  <div class="card-meta">
+                    <div class="meta-item">500 участников</div>
+                    <div class="meta-item">20-22 марта</div>
+                  </div>
+                  <div class="card-footer">
+                    <span class="card-date">Добавлено вчера</span>
+                    <button class="card-action">
+                      <i data-lucide="heart" style="color: var(--accent-primary);"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="responsesTab" class="tab-pane">
+            <div class="content-header">
+              <h2>История откликов</h2>
+            </div>
+
+            <div class="responses-table">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Компания</th>
+                    <th>Вакансия</th>
+                    <th>Дата отклика</th>
+                    <th>Статус</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Яндекс</td>
+                    <td>Frontend Developer (React)</td>
+                    <td>15.03.2024</td>
+                    <td><span class="status-badge status-pending">На рассмотрении</span></td>
+                  </tr>
+                  <tr>
+                    <td>VK</td>
+                    <td>Backend Developer (Go)</td>
+                    <td>10.03.2024</td>
+                    <td><span class="status-badge status-approved">Приглашение на собеседование</span></td>
+                  </tr>
+                  <tr>
+                    <td>Тинькофф</td>
+                    <td>Java Developer</td>
+                    <td>05.03.2024</td>
+                    <td><span class="status-badge status-rejected">Отказ</span></td>
+                  </tr>
+                  <tr>
+                    <td>Ozon</td>
+                    <td>DevOps Engineer</td>
+                    <td>01.03.2024</td>
+                    <td><span class="status-badge status-review">Техническое собеседование</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="contactsTab" class="tab-pane">
+            <div class="content-header">
+              <h2>Профессиональные контакты</h2>
+              <button class="btn btn-primary" onclick="showAddContact()">
+                <i data-lucide="plus"></i>
+                Добавить контакт
+              </button>
+            </div>
+
+            <div class="cards-grid">
+              <div class="contact-card">
+                <div class="contact-avatar">М</div>
+                <div class="contact-info">
+                  <h4>Мария Иванова</h4>
+                  <p>Frontend Developer • 3 курс МГУ</p>
+                  <div class="contact-interests">
+                    <span class="interest-tag">React</span>
+                    <span class="interest-tag">TypeScript</span>
+                    <span class="interest-tag">Vue</span>
+                  </div>
+                </div>
+                <div class="contact-actions">
+                  <button class="contact-action">Рекомендовать</button>
+                  <button class="contact-action">Сообщение</button>
+                </div>
+              </div>
+
+              <div class="contact-card">
+                <div class="contact-avatar">Д</div>
+                <div class="contact-info">
+                  <h4>Дмитрий Соколов</h4>
+                  <p>Backend Developer • Выпускник 2024</p>
+                  <div class="contact-interests">
+                    <span class="interest-tag">Python</span>
+                    <span class="interest-tag">Django</span>
+                    <span class="interest-tag">PostgreSQL</span>
+                  </div>
+                </div>
+                <div class="contact-actions">
+                  <button class="contact-action">Рекомендовать</button>
+                  <button class="contact-action">Сообщение</button>
+                </div>
+              </div>
+
+              <div class="contact-card">
+                <div class="contact-avatar">Е</div>
+                <div class="contact-info">
+                  <h4>Елена Козлова</h4>
+                  <p>ML Engineer • 2 курс МФТИ</p>
+                  <div class="contact-interests">
+                    <span class="interest-tag">Python</span>
+                    <span class="interest-tag">PyTorch</span>
+                    <span class="interest-tag">TensorFlow</span>
+                  </div>
+                </div>
+                <div class="contact-actions">
+                  <button class="contact-action">Рекомендовать</button>
+                  <button class="contact-action">Сообщение</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="settingsTab" class="tab-pane">
+            <div class="content-header">
+              <h2>Настройки приватности</h2>
+              <div class="privacy-option">
+                <div class="privacy-option-info">
+                  <h4>Видимость контактов</h4>
+                  <p>Показывать email, телефон, Telegram и GitHub в карточке кандидата</p>
+                </div>
+                <div class="toggle active" onclick="togglePrivacy(this)"></div>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <h4>Видимость профиля</h4>
+              <div class="privacy-option">
+                <div class="privacy-option-info">
+                  <h4>Публичный профиль</h4>
+                  <p>Ваш профиль могут видеть все авторизованные пользователи</p>
+                </div>
+                <div class="toggle active" onclick="togglePrivacy(this)"></div>
+              </div>
+
+              <div class="privacy-option">
+                <div class="privacy-option-info">
+                  <h4>Видимость резюме</h4>
+                  <p>Показывать резюме другим соискателям</p>
+                </div>
+                <div class="toggle" onclick="togglePrivacy(this)"></div>
+              </div>
+
+              <div class="privacy-option">
+                <div class="privacy-option-info">
+                  <h4>Видимость откликов</h4>
+                  <p>Показывать историю откликов контактам</p>
+                </div>
+                <div class="toggle" onclick="togglePrivacy(this)"></div>
+              </div>
+
+              <div class="privacy-option">
+                <div class="privacy-option-info">
+                  <h4>Видимость избранного</h4>
+                  <p>Показывать избранные вакансии контактам</p>
+                </div>
+                <div class="toggle" onclick="togglePrivacy(this)"></div>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <h4>Уведомления</h4>
+              <div class="privacy-option">
+                <div class="privacy-option-info">
+                  <h4>Email-уведомления</h4>
+                  <p>Получать уведомления о новых вакансиях</p>
+                </div>
+                <div class="toggle active" onclick="togglePrivacy(this)"></div>
+              </div>
+
+              <div class="privacy-option">
+                <div class="privacy-option-info">
+                  <h4>Уведомления о статусе откликов</h4>
+                  <p>Получать уведомления об изменениях статуса</p>
+                </div>
+                <div class="toggle active" onclick="togglePrivacy(this)"></div>
+              </div>
+            </div>
+
+            <button class="btn btn-secondary" style="width: 100%;" onclick="saveSettings()">
+              Сохранить настройки
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">Т</div>
+          <span class="logo-text">Трамплин</span>
+        </a>
+        <p>Карьерная платформа для студентов и выпускников в сфере IT. Находите возможности, развивайтесь, достигайте целей.</p>
+      </div>
+      <div class="footer-column">
+        <h4>Соискателям</h4>
+        <ul>
+          <li><a href="job.html?type=vacancy" id="footerVacancies">Вакансии</a></li>
+          <li><a href="job.html?type=internship" id="footerInternships">Стажировки</a></li>
+          <li><a href="job.html?type=mentorship" id="footerMentorship">Менторство</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 id="footerEmployers">Работодателям</h4>
+        <ul>
+          <li><a href="vacansia.html" id="footerPostJob">Разместить вакансию</a></li>
+          <li><a href="kandidat.html" id="footerSearch">Поиск кандидатов</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 id="footerUniversities">Вузам</h4>
+        <ul>
+          <li><a href="partnerstvo.html" id="footerPartnership">Партнёрство</a></li>
+          <li><a href="statistica.html" id="footerStatistics">Статистика</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 id="footerSupport">Поддержка</h4>
+        <ul>
+          <li><a href="oplatform.html" id="footerHelp">Справочный центр</a></li>
+          <li><a href="faq.html" id="footerFAQ">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Трамплин. Все права защищены.</p>
+      <div class="footer-socials">
+        <a href="#"><i data-lucide="send"></i></a>
+        <a href="#"><i data-lucide="github"></i></a>
+        <a href="#"><i data-lucide="linkedin"></i></a>
+        <a href="#"><i data-lucide="youtube"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="profile.js?v=20260327-2"></script>
+  <script src="landing-integration.js?v=20260327-1"></script>
+</body>
+</html>

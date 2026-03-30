@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HireChat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+  <div class="chat-shell">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">H</span>
+          <span>
+            <strong>HireChat</strong>
+            <small>Recruiting messenger</small>
+          </span>
+        </a>
+        <button class="ghost-button" id="logoutButton" type="button">Выйти</button>
+      </div>
+
+      <div class="sidebar-summary">
+        <div>
+          <p class="eyebrow">Текущий профиль</p>
+          <h2 id="currentUserName">Загрузка...</h2>
+          <p id="currentUserMeta">Проверяем сессию</p>
+        </div>
+        <button class="primary-button" id="newChatButton" type="button">Новый диалог</button>
+      </div>
+
+      <label class="search-box">
+        <span>Поиск по диалогам</span>
+        <input id="threadSearchInput" type="search" placeholder="Компания, кандидат, сообщение">
+      </label>
+
+      <div class="thread-list" id="threadList"></div>
+    </aside>
+
+    <main class="conversation-stage">
+      <section class="conversation-pane">
+        <div class="conversation-empty" id="authGate">
+          <div class="empty-card">
+            <p class="eyebrow">Авторизация</p>
+            <h1>Войдите, чтобы открыть HireChat</h1>
+            <p>Чат доступен только авторизованным соискателям и работодателям.</p>
+            <div class="empty-actions">
+              <a class="primary-button" href="index.html">На главную</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="conversation-layout hidden" id="chatApp">
+          <header class="conversation-header">
+            <div>
+              <p class="eyebrow">Активный диалог</p>
+              <h1 id="activeThreadTitle">Выберите чат</h1>
+              <p id="activeThreadMeta">Собеседник появится здесь</p>
+            </div>
+            <button class="ghost-button" id="refreshButton" type="button">Обновить</button>
+          </header>
+
+          <div class="message-stream" id="messageStream"></div>
+
+          <form class="composer" id="messageForm">
+            <textarea id="messageInput" rows="1" maxlength="4000" placeholder="Напишите сообщение работодателю или кандидату"></textarea>
+            <button class="primary-button" type="submit">Отправить</button>
+          </form>
+        </div>
+      </section>
+
+      <aside class="inspector">
+        <section class="inspector-card">
+          <p class="eyebrow">Профиль собеседника</p>
+          <h3 id="participantName">Нет выбранного чата</h3>
+          <p id="participantHeadline">Откройте существующий диалог или создайте новый.</p>
+          <dl class="meta-list">
+            <div>
+              <dt>Роль</dt>
+              <dd id="participantRole">-</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd id="participantEmail">-</dd>
+            </div>
+            <div>
+              <dt>Контекст</dt>
+              <dd id="participantContext">-</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="inspector-card">
+          <p class="eyebrow">HR flow</p>
+          <div class="timeline">
+            <div class="timeline-item active">
+              <span></span>
+              <div>
+                <strong>Первый контакт</strong>
+                <p>Обсудите роль, формат занятости и ожидания по процессу.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span></span>
+              <div>
+                <strong>Screening</strong>
+                <p>Уточните стек, релевантный опыт и удобные слоты для интервью.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span></span>
+              <div>
+                <strong>Следующий шаг</strong>
+                <p>Зафиксируйте договоренности, дедлайны и ответственных.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="inspector-card directory-card hidden" id="directoryPanel">
+          <div class="directory-head">
+            <div>
+              <p class="eyebrow">Новый чат</p>
+              <h3 id="directoryTitle">Подобрать собеседника</h3>
+            </div>
+            <button class="ghost-button" id="closeDirectoryButton" type="button">Закрыть</button>
+          </div>
+          <label class="search-box">
+            <span>Поиск</span>
+            <input id="directorySearchInput" type="search" placeholder="Имя, компания, вуз, стек">
+          </label>
+          <div class="directory-list" id="directoryList"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="chat.js"></script>
+</body>
+</html>

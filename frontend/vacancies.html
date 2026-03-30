@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вакансии · Трамплин</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="vacancies.css?v=20260327-2">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">Т</div>
+        <span class="logo-text" id="logoText">Трамплин</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" id="navHome">На главную</a></li>
+        <li><a href="oplatform.html" id="navAbout">О платформе</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="chat-button" id="chatButton">
+          <i data-lucide="message-circle"></i>
+          <span id="chatText">Чат соискателей</span>
+        </button>
+        <div class="language-toggle">
+          <button class="lang-btn active" id="langRu">RU</button>
+          <button class="lang-btn" id="langEn">EN</button>
+        </div>
+        <button class="btn btn-ghost" id="loginBtn">Войти</button>
+        <div class="user-avatar guest" id="userAvatar">
+          <i data-lucide="user" class="avatar-icon"></i>
+        </div>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="dropdown-item" id="profileMenuItem">Профиль</div>
+          <div class="dropdown-item" id="settingsMenuItem">Настройки</div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" id="logoutMenuItem">Выйти</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+      <div class="modal-header">
+        <h2 id="loginTitle">Вход в аккаунт</h2>
+        <p id="loginSubtitle">Войдите, чтобы продолжить</p>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs">
+          <button class="modal-tab active" id="loginEmailTab" onclick="switchLoginTab('email')">Почта</button>
+          <button class="modal-tab" id="loginPhoneTab" onclick="switchLoginTab('phone')">Телефон</button>
+        </div>
+        <div id="loginEmailContent" class="tab-content active">
+          <div class="form-group">
+            <label class="form-label" id="loginEmailLabel">Email</label>
+            <input type="email" class="form-input" placeholder="example@mail.com" id="loginEmail">
+          </div>
+        </div>
+        <div id="loginPhoneContent" class="tab-content">
+          <div class="form-group">
+            <label class="form-label" id="loginPhoneLabel">Номер телефона</label>
+            <div class="phone-input">
+              <select class="form-input phone-code" id="loginPhoneCode">
+                <option value="+7">+7 (Россия)</option>
+                <option value="+375">+375 (Беларусь)</option>
+                <option value="+7">+7 (Казахстан)</option>
+              </select>
+              <input type="tel" class="form-input" placeholder="999 999-99-99" id="loginPhone">
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" id="loginPasswordLabel">Пароль</label>
+          <input type="password" class="form-input" placeholder="••••••••" id="loginPassword">
+        </div>
+        <div class="remember-forgot">
+          <label class="remember-checkbox">
+            <input type="checkbox" id="rememberMe">
+            <span id="rememberText">Запомнить меня</span>
+          </label>
+          <a href="#" class="forgot-link" id="forgotPassword">Забыли пароль?</a>
+        </div>
+        <button class="submit-btn" id="loginSubmit" onclick="handleLogin()">Войти</button>
+        <div class="form-divider">
+          <span id="orText">или</span>
+        </div>
+        <div class="social-login">
+          <button class="social-btn google" onclick="handleGoogleLogin()">Google</button>
+          <button class="social-btn github" onclick="handleGithubLogin()">GitHub</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('detailModal')">✕</button>
+      <div class="modal-header">
+        <h2 id="detailTitle"></h2>
+        <p id="detailCompany"></p>
+      </div>
+      <div class="modal-body" id="detailBody">
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="shareModal">
+    <div class="modal share-modal">
+      <button class="modal-close" onclick="closeModal('shareModal')">✕</button>
+      <div class="modal-header">
+        <h2 id="shareModalTitle">Поделиться вакансией</h2>
+        <p id="shareModalSubtitle">Выберите существующий чат или найдите нового получателя</p>
+      </div>
+      <div class="modal-body share-modal-body">
+        <div class="share-preview-card" id="sharePreviewCard"></div>
+        <div class="share-search-wrap">
+          <input type="search" class="form-input" id="shareSearchInput" placeholder="Поиск по чатам, email или имени">
+        </div>
+        <div class="share-sections">
+          <section class="share-section">
+            <div class="share-section-head">
+              <h3 id="shareThreadsTitle">Ваши чаты</h3>
+              <span id="shareThreadsCount">0</span>
+            </div>
+            <div class="share-list" id="shareThreadsList"></div>
+          </section>
+          <section class="share-section">
+            <div class="share-section-head">
+              <h3 id="shareContactsTitle">Найти получателя</h3>
+              <span id="shareContactsCount">0</span>
+            </div>
+            <div class="share-list" id="shareContactsList"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main style="padding-top: 80px;">
+    <section class="container" style="padding: 40px 24px;">
+      <h1 class="page-title" id="vacanciesTitle">Вакансии</h1>
+      <div class="vacancies-grid" id="vacanciesGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">Т</div>
+          <span class="logo-text" id="footerLogo">Трамплин</span>
+        </a>
+        <p id="footerDescription">Карьерная платформа для студентов и выпускников в сфере IT. Находите возможности, развивайтесь, достигайте целей.</p>
+      </div>
+      <div class="footer-column">
+        <h4 id="footerCandidates">Соискателям</h4>
+        <ul>
+          <li><a href="job.html?type=vacancy" id="footerVacancies">Вакансии</a></li>
+          <li><a href="job.html?type=internship" id="footerInternships">Стажировки</a></li>
+          <li><a href="job.html?type=mentorship" id="footerMentorship">Менторство</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 id="footerEmployers">Работодателям</h4>
+        <ul>
+          <li><a href="vacansia.html" id="footerPostJob">Разместить вакансию</a></li>
+          <li><a href="kandidat.html" id="footerSearch">Поиск кандидатов</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 id="footerUniversities">Вузам</h4>
+        <ul>
+          <li><a href="partnerstvo.html" id="footerPartnership">Партнёрство</a></li>
+          <li><a href="statistica.html" id="footerStatistics">Статистика</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 id="footerSupport">Поддержка</h4>
+        <ul>
+          <li><a href="oplatform.html" id="footerHelp">Справочный центр</a></li>
+          <li><a href="faq.html" id="footerFAQ">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p id="footerCopyright">© 2026 Трамплин. Все права защищены.</p>
+      <div class="footer-socials">
+        <a href="#"><i data-lucide="send"></i></a>
+        <a href="#"><i data-lucide="github"></i></a>
+        <a href="#"><i data-lucide="linkedin"></i></a>
+        <a href="#"><i data-lucide="youtube"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vacancies-live.js?v=20260327-2"></script>
+  <script src="vacancies-card-chat.js?v=20260327-1"></script>
+  <script src="landing-integration.js?v=20260327-1"></script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Статистика · Трамплин</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="statistica.css">
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">Т</div>
+        <span class="logo-text">Трамплин</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="job.html" id="navAllOpportunities">Все возможности</a></li>
+        <li><a href="oplatform.html" id="navAbout">О платформе</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="chat-button" id="chatButton" style="display: none;" aria-hidden="true" tabindex="-1">
+          <i data-lucide="message-circle"></i>
+          <span id="chatText">Chat</span>
+        </button>
+        <div class="language-toggle">
+          <button class="lang-btn active" id="langRu">RU</button>
+          <button class="lang-btn" id="langEn">EN</button>
+        </div>
+        <button class="btn btn-ghost" id="loginBtn">Войти</button>
+        <button class="btn btn-primary" id="registerBtn">Регистрация</button>
+        <div class="user-avatar guest" id="userAvatar">
+          <i data-lucide="user" class="avatar-icon"></i>
+        </div>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="dropdown-item" id="profileMenuItem">Профиль</div>
+          <div class="dropdown-item" id="settingsMenuItem">Настройки</div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" id="logoutMenuItem">Выйти</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+      <div class="modal-header">
+        <h2 id="loginTitle">Вход в аккаунт</h2>
+        <p id="loginSubtitle">Войдите, чтобы продолжить</p>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs">
+          <button class="modal-tab active" id="loginEmailTab" onclick="switchLoginTab('email')">Почта</button>
+          <button class="modal-tab" id="loginPhoneTab" onclick="switchLoginTab('phone')">Телефон</button>
+        </div>
+        <div id="loginEmailContent" class="tab-content active">
+          <div class="form-group">
+            <label class="form-label" id="loginEmailLabel">Email</label>
+            <input type="email" class="form-input" placeholder="example@mail.com" id="loginEmail">
+          </div>
+        </div>
+        <div id="loginPhoneContent" class="tab-content">
+          <div class="form-group">
+            <label class="form-label" id="loginPhoneLabel">Номер телефона</label>
+            <div class="phone-input">
+              <select class="form-input phone-code" id="loginPhoneCode">
+                <option value="+7">+7 (Россия)</option>
+                <option value="+375">+375 (Беларусь)</option>
+                <option value="+7">+7 (Казахстан)</option>
+              </select>
+              <input type="tel" class="form-input" placeholder="999 999-99-99" id="loginPhone">
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" id="loginPasswordLabel">Пароль</label>
+          <input type="password" class="form-input" placeholder="••••••••" id="loginPassword">
+        </div>
+        <div class="remember-forgot">
+          <label class="remember-checkbox">
+            <input type="checkbox" id="rememberMe">
+            <span id="rememberText">Запомнить меня</span>
+          </label>
+          <a href="#" class="forgot-link" id="forgotPassword">Забыли пароль?</a>
+        </div>
+        <button class="submit-btn" id="loginSubmit" onclick="handleLogin()">Войти</button>
+        <div class="form-divider">
+          <span id="orText">или</span>
+        </div>
+        <div class="social-login">
+          <button class="social-btn google" onclick="handleGoogleLogin()">Google</button>
+          <button class="social-btn github" onclick="handleGithubLogin()">GitHub</button>
+        </div>
+        <div class="form-footer">
+          <span id="noAccountText">Нет аккаунта?</span> <a onclick="switchToRegister()" id="registerLink">Зарегистрироваться</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="registerModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('registerModal')">✕</button>
+      <div class="modal-header">
+        <h2>Создать аккаунт</h2>
+        <p>Присоединяйтесь к сообществу IT-специалистов и компаний</p>
+      </div>
+      <div class="modal-body">
+        <div class="steps">
+          <div class="step active"></div>
+          <div class="step"></div>
+        </div>
+        <div id="step1" class="form-section">
+          <h3 style="margin-bottom: 24px; text-align: center;">Выберите вашу роль на платформе</h3>
+          <div class="role-selector">
+            <div class="role-card" id="roleSeeker" onclick="selectRole('seeker')">
+              <i data-lucide="user" class="role-icon"></i>
+              <h3>Соискатель</h3>
+              <p>Ищу работу, стажировку или менторство. Хочу развиваться в IT и находить новые возможности.</p>
+            </div>
+            <div class="role-card" id="roleEmployer" onclick="selectRole('employer')">
+              <i data-lucide="building" class="role-icon"></i>
+              <h3>Работодатель</h3>
+              <p>Представляю компанию. Хочу размещать вакансии, находить таланты и проводить мероприятия.</p>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="nextStep()" id="nextBtn" disabled style="width: 100%;">Продолжить</button>
+        </div>
+        <div id="step2" class="form-section" style="display: none;">
+          <div class="alert alert-info" id="roleAlert">
+            <i data-lucide="info"></i>
+            <span id="roleAlertText">Вы регистрируетесь как соискатель</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Отображаемое имя</label>
+            <input type="text" class="form-input" id="displayName" placeholder="Как к вам обращаться?">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Адрес электронной почты</label>
+            <input type="email" class="form-input" id="email" placeholder="example@mail.com">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Пароль</label>
+              <input type="password" class="form-input" id="password" placeholder="••••••••">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Подтверждение пароля</label>
+              <input type="password" class="form-input" id="confirmPassword" placeholder="••••••••">
+            </div>
+          </div>
+          <div id="seekerExtra" style="display: none;">
+            <h3 style="margin: 24px 0 16px;">Дополнительная информация</h3>
+            <div class="form-group">
+              <label class="form-label">Вуз</label>
+              <input type="text" class="form-input" id="university" placeholder="Например, МГУ им. Ломоносова">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Факультет</label>
+                <input type="text" class="form-input" id="faculty" placeholder="Например, ВМК">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Курс / Год выпуска</label>
+                <input type="text" class="form-input" id="graduation" placeholder="4 курс / 2025">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Основные навыки</label>
+              <input type="text" class="form-input" id="skills" placeholder="Например, React, Python, SQL">
+            </div>
+          </div>
+          <div id="employerExtra" style="display: none;">
+            <h3 style="margin: 24px 0 16px;">Информация о компании</h3>
+            <div class="form-group">
+              <label class="form-label">Название компании</label>
+              <input type="text" class="form-input" id="companyName" placeholder="ООО «Пример»">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Сайт компании</label>
+                <input type="url" class="form-input" id="companySite" placeholder="https://example.com">
+              </div>
+              <div class="form-group">
+                <label class="form-label">ИНН</label>
+                <input type="text" class="form-input" id="inn" placeholder="1234567890">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Корпоративная почта</label>
+              <input type="email" class="form-input" id="corpEmail" placeholder="name@company.com">
+            </div>
+          </div>
+          <div class="checkbox-group" style="margin-bottom: 16px;">
+            <input type="checkbox" id="agreeTerms">
+            <label for="agreeTerms">Я соглашаюсь с <a href="#">условиями использования</a> и <a href="#">политикой конфиденциальности</a></label>
+          </div>
+          <div style="display: flex; gap: 16px; margin-top: 24px;">
+            <button class="btn btn-secondary" onclick="prevStep()" style="width: auto; flex: 1;">Назад</button>
+            <button class="btn btn-primary" onclick="completeRegistration()" style="width: auto; flex: 1;">Зарегистрироваться</button>
+          </div>
+        </div>
+        <div class="divider">
+          <span>или</span>
+        </div>
+        <div class="social-login">
+          <button class="social-btn google" onclick="handleSocialLogin('google')">
+            <i data-lucide="mail"></i> Google
+          </button>
+          <button class="social-btn github" onclick="handleSocialLogin('github')">
+            <i data-lucide="github"></i> GitHub
+          </button>
+        </div>
+        <div class="form-footer">
+          Уже есть аккаунт? <a href="#" onclick="switchToLogin()">Войти</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="container">
+      <div class="stats-header">
+        <h1 id="statsTitle">Аналитика платформы</h1>
+        <p id="statsSubtitle">Статистика трудоустройства, активности и динамика развития</p>
+      </div>
+
+      <div class="stats-filters">
+        <div class="period-selector">
+          <button class="period-btn active" data-period="year" id="periodYear">За год</button>
+          <button class="period-btn" data-period="month" id="periodMonth">За месяц</button>
+          <button class="period-btn" data-period="week" id="periodWeek">За неделю</button>
+        </div>
+        <div class="stats-export">
+          <button class="btn-secondary" id="exportStats">
+            <i data-lucide="download"></i>
+            <span id="exportText">Экспорт отчёта</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <i data-lucide="users"></i>
+          <div class="metric-value" id="totalUsers">0</div>
+          <div class="metric-label" id="totalUsersLabel">Всего пользователей</div>
+          <div class="metric-trend positive">+12%</div>
+        </div>
+        <div class="metric-card">
+          <i data-lucide="briefcase"></i>
+          <div class="metric-value" id="totalVacancies">0</div>
+          <div class="metric-label" id="totalVacanciesLabel">Вакансий</div>
+          <div class="metric-trend positive">+8%</div>
+        </div>
+        <div class="metric-card">
+          <i data-lucide="graduation-cap"></i>
+          <div class="metric-value" id="totalInternships">0</div>
+          <div class="metric-label" id="totalInternshipsLabel">Стажировок</div>
+          <div class="metric-trend positive">+15%</div>
+        </div>
+        <div class="metric-card">
+          <i data-lucide="users"></i>
+          <div class="metric-value" id="totalMentorships">0</div>
+          <div class="metric-label" id="totalMentorshipsLabel">Программ менторства</div>
+          <div class="metric-trend positive">+10%</div>
+        </div>
+        <div class="metric-card">
+          <i data-lucide="check-circle"></i>
+          <div class="metric-value" id="successRate">0%</div>
+          <div class="metric-label" id="successRateLabel">Успешных трудоустройств</div>
+          <div class="metric-trend positive">+5%</div>
+        </div>
+        <div class="metric-card">
+          <i data-lucide="building-2"></i>
+          <div class="metric-value" id="totalCompanies">0</div>
+          <div class="metric-label" id="totalCompaniesLabel">IT-компаний</div>
+          <div class="metric-trend positive">+20%</div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3 id="employmentChartTitle">Динамика трудоустройства</h3>
+          <canvas id="employmentChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3 id="typesChartTitle">Распределение по типам</h3>
+          <canvas id="typesChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3 id="skillsChartTitle">Топ-5 навыков</h3>
+          <canvas id="skillsChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3 id="activityChartTitle">Активность пользователей</h3>
+          <canvas id="activityChart"></canvas>
+        </div>
+      </div>
+
+      <div class="additional-stats">
+        <div class="stats-section">
+          <h3 id="topCompaniesTitle">Топ компаний по количеству вакансий</h3>
+          <div class="company-stats" id="topCompanies"></div>
+        </div>
+        <div class="stats-section">
+          <h3 id="cityStatsTitle">География вакансий</h3>
+          <div class="city-stats" id="cityStats"></div>
+        </div>
+      </div>
+
+      <div class="stats-table">
+        <h3 id="applicationsTitle">Последние отклики</h3>
+        <div class="table-wrapper">
+          <table id="applicationsTable">
+            <thead>
+              <tr>
+                <th id="thDate">Дата</th>
+                <th id="thUser">Пользователь</th>
+                <th id="thVacancy">Вакансия</th>
+                <th id="thCompany">Компания</th>
+                <th id="thStatus">Статус</th>
+               </tr>
+            </thead>
+            <tbody></tbody>
+           </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">Т</div>
+          <span class="logo-text">Трамплин</span>
+        </a>
+        <p>Карьерная платформа для студентов и выпускников в сфере IT.</p>
+      </div>
+      <div class="footer-column">
+        <h4>Соискателям</h4>
+        <ul>
+          <li><a href="job.html?type=vacancy" id="footerVacancies">Вакансии</a></li>
+          <li><a href="job.html?type=internship" id="footerInternships">Стажировки</a></li>
+          <li><a href="job.html?type=mentorship" id="footerMentorship">Менторство</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 id="footerEmployers">Работодателям</h4>
+        <ul>
+          <li><a href="vacansia.html" id="footerPostJob">Разместить вакансию</a></li>
+          <li><a href="kandidat.html" id="footerSearch">Поиск кандидатов</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 id="footerUniversities">Вузам</h4>
+        <ul>
+          <li><a href="partnerstvo.html" id="footerPartnership">Партнёрство</a></li>
+          <li><a href="statistica.html" id="footerStatistics">Статистика</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 id="footerSupport">Поддержка</h4>
+        <ul>
+          <li><a href="oplatform.html" id="footerHelp">Справочный центр</a></li>
+          <li><a href="faq.html" id="footerFAQ">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p id="footerCopyright">© 2026 Трамплин. Все права защищены.</p>
+      <div class="footer-socials">
+        <a href="#"><i data-lucide="send"></i></a>
+        <a href="#"><i data-lucide="github"></i></a>
+        <a href="#"><i data-lucide="linkedin"></i></a>
+        <a href="#"><i data-lucide="youtube"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="statistica.js"></script>
+  <script src="landing-integration.js?v=20260327-1"></script>
+</body>
+</html>

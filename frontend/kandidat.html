@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Поиск кандидатов · Трамплин</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="kandidat.css">
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">Т</div>
+        <span class="logo-text" id="logoText">Трамплин</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" id="navHome">На главную</a></li>
+        <li><a href="oplatform.html" id="navAbout">О платформе</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="chat-button" id="chatButton">
+          <i data-lucide="message-circle"></i>
+          <span id="chatText">Чат соискателей</span>
+        </button>
+        <div class="language-toggle">
+          <button class="lang-btn active" id="langRu">RU</button>
+          <button class="lang-btn" id="langEn">EN</button>
+        </div>
+        <button class="btn btn-ghost" id="loginBtn">Войти</button>
+        <div class="user-avatar guest" id="userAvatar">
+          <i data-lucide="user" class="avatar-icon"></i>
+        </div>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="dropdown-item" id="profileMenuItem">Профиль</div>
+          <div class="dropdown-item" id="settingsMenuItem">Настройки</div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" id="logoutMenuItem">Выйти</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+      <div class="modal-header">
+        <h2 id="loginTitle">Вход в аккаунт</h2>
+        <p id="loginSubtitle">Войдите, чтобы продолжить</p>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs">
+          <button class="modal-tab active" id="loginEmailTab" onclick="switchLoginTab('email')">Почта</button>
+          <button class="modal-tab" id="loginPhoneTab" onclick="switchLoginTab('phone')">Телефон</button>
+        </div>
+        <div id="loginEmailContent" class="tab-content active">
+          <div class="form-group">
+            <label class="form-label" id="loginEmailLabel">Email</label>
+            <input type="email" class="form-input" placeholder="example@mail.com" id="loginEmail">
+          </div>
+        </div>
+        <div id="loginPhoneContent" class="tab-content">
+          <div class="form-group">
+            <label class="form-label" id="loginPhoneLabel">Номер телефона</label>
+            <div class="phone-input">
+              <select class="form-input phone-code" id="loginPhoneCode">
+                <option value="+7">+7 (Россия)</option>
+                <option value="+375">+375 (Беларусь)</option>
+                <option value="+7">+7 (Казахстан)</option>
+              </select>
+              <input type="tel" class="form-input" placeholder="999 999-99-99" id="loginPhone">
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" id="loginPasswordLabel">Пароль</label>
+          <input type="password" class="form-input" placeholder="••••••••" id="loginPassword">
+        </div>
+        <div class="remember-forgot">
+          <label class="remember-checkbox">
+            <input type="checkbox" id="rememberMe">
+            <span id="rememberText">Запомнить меня</span>
+          </label>
+          <a href="#" class="forgot-link" id="forgotPassword">Забыли пароль?</a>
+        </div>
+        <button class="submit-btn" id="loginSubmit" onclick="handleLogin()">Войти</button>
+        <div class="form-divider">
+          <span id="orText">или</span>
+        </div>
+        <div class="social-login">
+          <button class="social-btn google" onclick="handleGoogleLogin()">Google</button>
+          <button class="social-btn github" onclick="handleGithubLogin()">GitHub</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="candidateModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('candidateModal')">✕</button>
+      <div class="modal-header">
+        <h2 id="candidateName"></h2>
+        <p id="candidateRole"></p>
+      </div>
+      <div class="modal-body" id="candidateDetailBody"></div>
+    </div>
+  </div>
+
+  <main style="padding-top: 80px;">
+    <div class="container">
+      <div class="search-layout">
+        <div class="filters-sidebar">
+          <h3 id="filtersTitle">Фильтры</h3>
+
+          <div class="filter-section">
+            <h4 id="programmingLanguages">Навыки</h4>
+            <div class="filter-tags" id="skillsTags">
+              <span class="filter-tag" data-skill="python">Python</span>
+              <span class="filter-tag" data-skill="javascript">JavaScript</span>
+              <span class="filter-tag" data-skill="typescript">TypeScript</span>
+              <span class="filter-tag" data-skill="java">Java</span>
+              <span class="filter-tag" data-skill="csharp">C#</span>
+              <span class="filter-tag" data-skill="cpp">C++</span>
+              <span class="filter-tag" data-skill="go">Go</span>
+              <span class="filter-tag" data-skill="rust">Rust</span>
+              <span class="filter-tag" data-skill="swift">Swift</span>
+              <span class="filter-tag" data-skill="kotlin">Kotlin</span>
+              <span class="filter-tag" data-skill="sql">SQL</span>
+              <span class="filter-tag" data-skill="php">PHP</span>
+              <span class="filter-tag" data-skill="ruby">Ruby</span>
+              <span class="filter-tag" data-skill="react">React</span>
+              <span class="filter-tag" data-skill="vue">Vue</span>
+              <span class="filter-tag" data-skill="angular">Angular</span>
+              <span class="filter-tag" data-skill="node">Node.js</span>
+              <span class="filter-tag" data-skill="postgresql">PostgreSQL</span>
+              <span class="filter-tag" data-skill="docker">Docker</span>
+              <span class="filter-tag" data-skill="kubernetes">Kubernetes</span>
+              <span class="filter-tag" data-skill="qa">QA</span>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <h4 id="experienceLevel">Опыт работы</h4>
+            <label class="filter-checkbox">
+              <input type="checkbox" id="noExp" value="noexp">
+              <span id="noExpLabel">Нет опыта</span>
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" id="junior" value="junior">
+              <span id="juniorLabel">Junior</span>
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" id="middle" value="middle">
+              <span id="middleLabel">Middle</span>
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" id="senior" value="senior">
+              <span id="seniorLabel">Senior</span>
+            </label>
+          </div>
+
+          <button class="clear-filters" id="clearFilters">Сбросить фильтры</button>
+        </div>
+
+        <div class="candidates-panel">
+          <div class="panel-header">
+            <h3 id="candidatesTitle">Кандидаты</h3>
+            <span id="resultsCount">6 результатов</span>
+          </div>
+          <div id="candidatesGrid" class="candidates-grid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">Т</div>
+          <span class="logo-text" id="footerLogo">Трамплин</span>
+        </a>
+        <p id="footerDescription">Карьерная платформа для студентов и выпускников в сфере IT. Находите возможности, развивайтесь, достигайте целей.</p>
+      </div>
+      <div class="footer-column">
+        <h4 id="footerCandidates">Соискателям</h4>
+        <ul>
+          <li><a href="job.html?type=vacancy" id="footerVacancies">Вакансии</a></li>
+          <li><a href="job.html?type=internship" id="footerInternships">Стажировки</a></li>
+          <li><a href="job.html?type=mentorship" id="footerMentorship">Менторство</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 id="footerEmployers">Работодателям</h4>
+        <ul>
+          <li><a href="vacansia.html" id="footerPostJob">Разместить вакансию</a></li>
+          <li><a href="kandidat.html" id="footerSearch">Поиск кандидатов</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 id="footerUniversities">Вузам</h4>
+        <ul>
+          <li><a href="partnerstvo.html" id="footerPartnership">Партнёрство</a></li>
+          <li><a href="statistica.html" id="footerStatistics">Статистика</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 id="footerSupport">Поддержка</h4>
+        <ul>
+          <li><a href="oplatform.html" id="footerHelp">Справочный центр</a></li>
+          <li><a href="faq.html" id="footerFAQ">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p id="footerCopyright">© 2026 Трамплин. Все права защищены.</p>
+      <div class="footer-socials">
+        <a href="#"><i data-lucide="send"></i></a>
+        <a href="#"><i data-lucide="github"></i></a>
+        <a href="#"><i data-lucide="linkedin"></i></a>
+        <a href="#"><i data-lucide="youtube"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="kandidat.js?v=20260323-2"></script>
+  <script src="landing-integration.js?v=20260323-3"></script>
+</body>
+</html>

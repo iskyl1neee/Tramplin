@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профиль компании · Трамплин</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="profilerab.css">
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">Т</div>
+        <span class="logo-text" id="logoText">Трамплин</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" id="navHome">На главную</a></li>
+        <li><a href="oplatform.html" id="navAbout">О платформе</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="chat-button" id="chatButton">
+          <i data-lucide="message-circle"></i>
+          <span>Чат соискателей</span>
+        </button>
+        <div class="language-toggle">
+          <button class="lang-btn active" id="langRu">RU</button>
+          <button class="lang-btn" id="langEn">EN</button>
+        </div>
+        <button class="btn btn-ghost" id="loginBtn">Войти</button>
+        <div class="user-avatar guest" id="userAvatar">
+          <i data-lucide="user" class="avatar-icon"></i>
+        </div>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="dropdown-item" id="profileMenuItem">Профиль</div>
+          <div class="dropdown-item" id="settingsMenuItem">Настройки</div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" id="logoutMenuItem">Выйти</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+      <div class="modal-header">
+        <h2 id="loginTitle">Вход в аккаунт</h2>
+        <p id="loginSubtitle">Войдите, чтобы продолжить</p>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs">
+          <button class="modal-tab active" id="loginEmailTab" onclick="switchLoginTab('email')">Почта</button>
+          <button class="modal-tab" id="loginPhoneTab" onclick="switchLoginTab('phone')">Телефон</button>
+        </div>
+        <div id="loginEmailContent" class="tab-content active">
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="example@mail.com" id="loginEmail">
+          </div>
+        </div>
+        <div id="loginPhoneContent" class="tab-content">
+          <div class="form-group">
+            <label class="form-label">Номер телефона</label>
+            <div class="phone-input">
+              <select class="form-input phone-code" id="loginPhoneCode">
+                <option value="+7">+7 (Россия)</option>
+                <option value="+375">+375 (Беларусь)</option>
+                <option value="+7">+7 (Казахстан)</option>
+              </select>
+              <input type="tel" class="form-input" placeholder="999 999-99-99" id="loginPhone">
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Пароль</label>
+          <input type="password" class="form-input" placeholder="••••••••" id="loginPassword">
+        </div>
+        <div class="remember-forgot">
+          <label class="remember-checkbox">
+            <input type="checkbox" id="rememberMe">
+            <span>Запомнить меня</span>
+          </label>
+          <a href="#" class="forgot-link">Забыли пароль?</a>
+        </div>
+        <button class="submit-btn" onclick="handleLogin()">Войти</button>
+        <div class="form-divider">
+          <span>или</span>
+        </div>
+        <div class="social-login">
+          <button class="social-btn google" onclick="handleGoogleLogin()">Google</button>
+          <button class="social-btn github" onclick="handleGithubLogin()">GitHub</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="container">
+      <div class="form-page">
+        <h1>Профиль компании</h1>
+        <p class="subtitle">Заполните информацию о вашей компании</p>
+
+        <form id="companyForm" class="company-form">
+          <div class="form-section">
+            <h2><i data-lucide="building-2"></i> Основная информация</h2>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label class="form-label">Название компании *</label>
+                <input type="text" class="form-input" id="companyName" placeholder="ООО «Пример»" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">ИНН</label>
+                <input type="text" class="form-input" id="inn" placeholder="1234567890" maxlength="12">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Сайт компании</label>
+                <input type="url" class="form-input" id="website" placeholder="https://example.com">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Логотип компании</label>
+              <div class="logo-upload">
+                <input type="file" id="logoFile" accept="image/*" style="display: none;">
+                <div class="logo-preview" id="logoPreview">
+                  <i data-lucide="building-2"></i>
+                </div>
+                <button type="button" class="btn-secondary" onclick="document.getElementById('logoFile').click()">Загрузить логотип</button>
+                <span class="logo-hint">PNG, JPG, SVG до 2 МБ</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2><i data-lucide="mail"></i> Контактная информация</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Корпоративная почта *</label>
+                <input type="email" class="form-input" id="corpEmail" placeholder="hr@company.com" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Телефон</label>
+                <input type="tel" class="form-input" id="phone" placeholder="+7 (999) 123-45-67">
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Адрес</label>
+                <input type="text" class="form-input" id="address" placeholder="Москва, ул. Примерная, д. 1">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2><i data-lucide="info"></i> Информация о компании</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Отрасль</label>
+                <select class="form-input" id="industry">
+                  <option value="">Выберите отрасль</option>
+                  <option value="it">Информационные технологии</option>
+                  <option value="finance">Финансы и банки</option>
+                  <option value="retail">Ритейл</option>
+                  <option value="education">Образование</option>
+                  <option value="manufacturing">Производство</option>
+                  <option value="other">Другое</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Количество сотрудников</label>
+                <select class="form-input" id="employees">
+                  <option value="">Выберите диапазон</option>
+                  <option value="1-10">1-10</option>
+                  <option value="11-50">11-50</option>
+                  <option value="51-200">51-200</option>
+                  <option value="201-500">201-500</option>
+                  <option value="501-1000">501-1000</option>
+                  <option value="1000+">1000+</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Описание компании</label>
+              <textarea class="form-textarea" id="description" rows="5" placeholder="Расскажите о компании, её миссии, ценностях, проектах..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2><i data-lucide="share-2"></i> Социальные сети</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Telegram</label>
+                <input type="text" class="form-input" id="telegram" placeholder="https://t.me/company">
+              </div>
+              <div class="form-group">
+                <label class="form-label">GitHub</label>
+                <input type="text" class="form-input" id="github" placeholder="https://github.com/company">
+              </div>
+              <div class="form-group">
+                <label class="form-label">LinkedIn</label>
+                <input type="text" class="form-input" id="linkedin" placeholder="https://linkedin.com/company/company">
+              </div>
+              <div class="form-group">
+                <label class="form-label">YouTube</label>
+                <input type="text" class="form-input" id="youtube" placeholder="https://youtube.com/@company">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" id="previewBtn">Предпросмотр</button>
+            <button type="submit" class="btn-primary">Сохранить профиль</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="previewModal">
+    <div class="modal modal-lg">
+      <button class="modal-close" onclick="closeModal('previewModal')">✕</button>
+      <div class="modal-header">
+        <h2>Предпросмотр профиля компании</h2>
+      </div>
+      <div class="modal-body" id="previewContent"></div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('previewModal')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="Главная страничка.html" class="logo">
+          <div class="logo-icon">Т</div>
+          <span class="logo-text">Трамплин</span>
+        </a>
+        <p>Карьерная платформа для студентов и выпускников в сфере IT.</p>
+      </div>
+      <div class="footer-column">
+        <h4>Соискателям</h4>
+        <ul>
+          <li><a href="job.html?type=vacancy" id="footerVacancies">Вакансии</a></li>
+          <li><a href="job.html?type=internship" id="footerInternships">Стажировки</a></li>
+          <li><a href="job.html?type=mentorship" id="footerMentorship">Менторство</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 id="footerEmployers">Работодателям</h4>
+        <ul>
+          <li><a href="vacansia.html" id="footerPostJob">Разместить вакансию</a></li>
+          <li><a href="kandidat.html" id="footerSearch">Поиск кандидатов</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 id="footerUniversities">Вузам</h4>
+        <ul>
+          <li><a href="partnerstvo.html" id="footerPartnership">Партнёрство</a></li>
+          <li><a href="statistica.html" id="footerStatistics">Статистика</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 id="footerSupport">Поддержка</h4>
+        <ul>
+          <li><a href="oplatform.html" id="footerHelp">Справочный центр</a></li>
+          <li><a href="faq.html" id="footerFAQ">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Трамплин. Все права защищены.</p>
+      <div class="footer-socials">
+        <a href="#"><i data-lucide="send"></i></a>
+        <a href="#"><i data-lucide="github"></i></a>
+        <a href="#"><i data-lucide="linkedin"></i></a>
+        <a href="#"><i data-lucide="youtube"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="profilerab.js?v=20260323-2"></script>
+  <script src="landing-integration.js?v=20260323-3"></script>
+</body>
+</html>

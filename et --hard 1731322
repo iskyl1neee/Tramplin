@@ -1,0 +1,44 @@
+[33m05bdf4c[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m HEAD@{0}: reset: moving to 05bdf4c
+[33m1731322[m HEAD@{1}: commit: говно
+[33m05bdf4c[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m HEAD@{2}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33mf90004d[m HEAD@{3}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33madaca29[m HEAD@{4}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33me379b0c[m HEAD@{5}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33mac38203[m HEAD@{6}: commit: заебался я
+[33me9e8d69[m HEAD@{7}: commit: Вакансии починил
+[33maa1c5e2[m HEAD@{8}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33mf27b555[m HEAD@{9}: commit: мяя
+[33m4ee141f[m HEAD@{10}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33m828375e[m HEAD@{11}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33ma974364[m HEAD@{12}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33m6b1ebee[m HEAD@{13}: reset: moving to 6b1ebee
+[33m0df41d8[m HEAD@{14}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33m6b1ebee[m HEAD@{15}: reset: moving to 6b1ebee
+[33m0df41d8[m HEAD@{16}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33m6b1ebee[m HEAD@{17}: reset: moving to 6b1ebee
+[33m0df41d8[m HEAD@{18}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33m6b1ebee[m HEAD@{19}: reset: moving to 6b1ebee
+[33mbe1905e[m HEAD@{20}: reset: moving to origin/main
+[33mbe1905e[m HEAD@{21}: reset: moving to origin/main
+[33mbe1905e[m HEAD@{22}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33mad6f8d8[m HEAD@{23}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33m213e597[m HEAD@{24}: reset: moving to HEAD
+[33m213e597[m HEAD@{25}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33m341c007[m HEAD@{26}: commit: 8
+[33m78fb937[m HEAD@{27}: commit: 7
+[33mde7f60e[m HEAD@{28}: checkout: moving from feature/friends to main
+[33mdcd854d[m[33m ([m[1;31morigin/feature/friends[m[33m, [m[1;32mfeature/friends[m[33m)[m HEAD@{29}: checkout: moving from main to feature/friends
+[33mde7f60e[m HEAD@{30}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33m56a4a71[m HEAD@{31}: checkout: moving from feature/vacancies-api to main
+[33m651e465[m[33m ([m[1;31morigin/feature/vacancies-api[m[33m, [m[1;32mfeature/vacancies-api[m[33m)[m HEAD@{32}: checkout: moving from main to feature/vacancies-api
+[33m56a4a71[m HEAD@{33}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33md17eade[m HEAD@{34}: commit: Регистрация и авторизация работают
+[33m20910a9[m HEAD@{35}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33m2df9023[m HEAD@{36}: commit: 6
+[33m050f4bb[m HEAD@{37}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33mdaedc22[m HEAD@{38}: commit: 4
+[33m3336381[m HEAD@{39}: pull --ff --recurse-submodules --progress origin: Fast-forward
+[33md7e71f9[m HEAD@{40}: commit: 3
+[33m046c865[m HEAD@{41}: commit: 2
+[33m6bba1e5[m HEAD@{42}: commit: 1
+[33md8ee483[m HEAD@{43}: commit (initial): Initial commit

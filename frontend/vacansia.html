@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Разместить вакансию · Трамплин</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vacansia.css?v=20260327-1">
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">Т</div>
+        <span class="logo-text" id="logoText">Трамплин</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" id="navHome">На главную</a></li>
+        <li><a href="oplatform.html" id="navAbout">О платформе</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="chat-button" id="chatButton">
+          <i data-lucide="message-circle"></i>
+          <span>Чат соискателей</span>
+        </button>
+        <div class="language-toggle">
+          <button class="lang-btn active" id="langRu">RU</button>
+          <button class="lang-btn" id="langEn">EN</button>
+        </div>
+        <button class="btn btn-ghost" id="loginBtn">Войти</button>
+        <div class="user-avatar guest" id="userAvatar">
+          <i data-lucide="user" class="avatar-icon"></i>
+        </div>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="dropdown-item" id="profileMenuItem">Профиль</div>
+          <div class="dropdown-item" id="settingsMenuItem">Настройки</div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" id="logoutMenuItem">Выйти</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+      <div class="modal-header">
+        <h2 id="loginTitle">Вход в аккаунт</h2>
+        <p id="loginSubtitle">Войдите, чтобы продолжить</p>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs">
+          <button class="modal-tab active" id="loginEmailTab" onclick="switchLoginTab('email')">Почта</button>
+          <button class="modal-tab" id="loginPhoneTab" onclick="switchLoginTab('phone')">Телефон</button>
+        </div>
+        <div id="loginEmailContent" class="tab-content active">
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="example@mail.com" id="loginEmail">
+          </div>
+        </div>
+        <div id="loginPhoneContent" class="tab-content">
+          <div class="form-group">
+            <label class="form-label">Номер телефона</label>
+            <div class="phone-input">
+              <select class="form-input phone-code" id="loginPhoneCode">
+                <option value="+7">+7 (Россия)</option>
+                <option value="+375">+375 (Беларусь)</option>
+                <option value="+7">+7 (Казахстан)</option>
+              </select>
+              <input type="tel" class="form-input" placeholder="999 999-99-99" id="loginPhone">
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Пароль</label>
+          <input type="password" class="form-input" placeholder="••••••••" id="loginPassword">
+        </div>
+        <div class="remember-forgot">
+          <label class="remember-checkbox">
+            <input type="checkbox" id="rememberMe">
+            <span>Запомнить меня</span>
+          </label>
+          <a href="#" class="forgot-link">Забыли пароль?</a>
+        </div>
+        <button class="submit-btn" onclick="handleLogin()">Войти</button>
+        <div class="form-divider">
+          <span>или</span>
+        </div>
+        <div class="social-login">
+          <button class="social-btn google" onclick="handleGoogleLogin()">Google</button>
+          <button class="social-btn github" onclick="handleGithubLogin()">GitHub</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="container">
+      <div class="form-page">
+        <h1 id="formPageTitle">Разместить вакансию</h1>
+        <p class="subtitle" id="formPageSubtitle">Заполните форму, чтобы опубликовать вакансию для тысяч соискателей</p>
+
+        <form id="vacancyForm" class="vacancy-form">
+          <div class="form-section">
+            <h2><i data-lucide="briefcase"></i> Основная информация</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" id="opportunityTypeLabel">Тип возможности *</label>
+                <select class="form-input" id="opportunityType" required>
+                  <option value="vacancy">Вакансия</option>
+                  <option value="internship">Стажировка</option>
+                  <option value="mentorship">Менторская программа</option>
+                  <option value="career_event">Карьерное мероприятие</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label" id="titleLabel">Название вакансии *</label>
+                <input type="text" class="form-input" id="title" placeholder="Например: Frontend Developer (React)" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Компания *</label>
+                <input type="text" class="form-input" id="company" placeholder="ООО «Рога и копыта»" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Логотип компании</label>
+                <div class="logo-upload">
+                  <input type="file" id="logoFile" accept="image/*" style="display: none;">
+                  <div class="logo-preview" id="logoPreview">
+                    <i data-lucide="building-2"></i>
+                  </div>
+                  <button type="button" class="btn-secondary" onclick="document.getElementById('logoFile').click()">Загрузить логотип</button>
+                  <span class="logo-hint">PNG, JPG, SVG до 2 МБ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2><i data-lucide="map-pin"></i> Местоположение</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" id="locationLabel">Город *</label>
+                <input type="text" class="form-input" id="location" placeholder="Москва, Санкт-Петербург, Удалённо" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" id="workTypeLabel">Тип занятости *</label>
+                <select class="form-input" id="workType" required>
+                  <option value="office">В офисе</option>
+                  <option value="remote">Удалённая работа</option>
+                  <option value="hybrid">Гибрид</option>
+                </select>
+              </div>
+            </div>
+            <div class="location-map-card">
+              <div class="location-map-header">
+                <div>
+                  <div class="location-map-title">Точка на карте</div>
+                  <div class="location-map-subtitle">Кликни по карте, чтобы поставить точную метку для вакансии, стажировки или мероприятия</div>
+                </div>
+                <button type="button" class="btn-secondary btn-map-reset" id="clearLocationMarkerBtn">Очистить метку</button>
+                <div class="location-suggestion-hint">Начни вводить город и выбери вариант из списка, чтобы не ошибиться в названии.</div>
+                <datalist id="locationSuggestions"></datalist>
+              </div>
+              <div class="location-map-status" id="locationMapStatus">Метка ещё не выбрана. Для удалённого формата можно отметить город компании.</div>
+              <div class="location-map" id="locationPickerMap"></div>
+            </div>
+          </div>
+
+          <div class="form-section" id="salarySection">
+            <h2 id="salarySectionTitle"><i data-lucide="banknote"></i> Зарплата</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">От (₽)</label>
+                <input type="number" class="form-input" id="salaryMin" placeholder="100000">
+              </div>
+              <div class="form-group">
+                <label class="form-label">До (₽)</label>
+                <input type="number" class="form-input" id="salaryMax" placeholder="200000">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Валюта</label>
+              <select class="form-input" id="currency">
+                <option value="₽">₽ (Российский рубль)</option>
+                <option value="$">$ (Доллар США)</option>
+                <option value="€">€ (Евро)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2><i data-lucide="file-text"></i> Описание вакансии</h2>
+            <div class="form-group">
+              <label class="form-label" id="descriptionLabel">Описание *</label>
+              <textarea class="form-textarea" id="description" rows="5" placeholder="Опишите обязанности, проект, команду, технологии..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="requirementsLabel">Требования *</label>
+              <textarea class="form-textarea" id="requirements" rows="4" placeholder="Перечислите требования к кандидату (навыки, опыт, образование...)" required></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="conditionsLabel">Условия работы</label>
+              <textarea class="form-textarea" id="conditions" rows="3" placeholder="Оформление, график, бонусы, соцпакет..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2><i data-lucide="tag"></i> Навыки и технологии</h2>
+            <div class="form-group">
+              <label class="form-label">Ключевые навыки (через запятую)</label>
+              <input type="text" class="form-input" id="skillsInput" placeholder="React, TypeScript, Node.js, PostgreSQL">
+              <div class="tags-container" id="skillsTags"></div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2><i data-lucide="calendar"></i> Дополнительно</h2>
+            <div class="form-group">
+              <label class="form-label">Контактное лицо</label>
+              <input type="text" class="form-input" id="contactPerson" placeholder="Иван Иванов">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email для откликов *</label>
+              <input type="email" class="form-input" id="contactEmail" placeholder="hr@company.com" required>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" id="previewBtn">Предпросмотр</button>
+            <button type="submit" class="btn-primary" id="submitOpportunityBtn">Опубликовать вакансию</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="previewModal">
+    <div class="modal modal-lg">
+      <button class="modal-close" onclick="closeModal('previewModal')">✕</button>
+      <div class="modal-header">
+        <h2>Предпросмотр вакансии</h2>
+      </div>
+      <div class="modal-body" id="previewContent"></div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('previewModal')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="Главная страничка.html" class="logo">
+          <div class="logo-icon">Т</div>
+          <span class="logo-text">Трамплин</span>
+        </a>
+        <p>Карьерная платформа для студентов и выпускников в сфере IT.</p>
+      </div>
+      <div class="footer-column">
+        <h4>Соискателям</h4>
+        <ul>
+          <li><a href="job.html?type=vacancy" id="footerVacancies">Вакансии</a></li>
+          <li><a href="job.html?type=internship" id="footerInternships">Стажировки</a></li>
+          <li><a href="job.html?type=mentorship" id="footerMentorship">Менторство</a></li>
+          <li><a href="job.html?type=career_event" id="footerEvents">Мероприятия</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 id="footerEmployers">Работодателям</h4>
+        <ul>
+          <li><a href="vacansia.html" id="footerPostJob">Разместить вакансию</a></li>
+          <li><a href="kandidat.html" id="footerSearch">Поиск кандидатов</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 id="footerUniversities">Вузам</h4>
+        <ul>
+          <li><a href="partnerstvo.html" id="footerPartnership">Партнёрство</a></li>
+          <li><a href="statistica.html" id="footerStatistics">Статистика</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4 id="footerSupport">Поддержка</h4>
+        <ul>
+          <li><a href="oplatform.html" id="footerHelp">Справочный центр</a></li>
+          <li><a href="faq.html" id="footerFAQ">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Трамплин. Все права защищены.</p>
+      <div class="footer-socials">
+        <a href="#"><i data-lucide="send"></i></a>
+        <a href="#"><i data-lucide="github"></i></a>
+        <a href="#"><i data-lucide="linkedin"></i></a>
+        <a href="#"><i data-lucide="youtube"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://api-maps.yandex.ru/2.1/?apikey=2288acd2-e80c-4220-97e8-24dd4f0368e3&lang=ru_RU"></script>
+  <script src="vacansia.js?v=20260330-1"></script>
+  <script src="landing-integration.js?v=20260323-3"></script>
+</body>
+</html>
